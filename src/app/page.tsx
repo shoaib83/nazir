@@ -1,103 +1,205 @@
-import Image from "next/image";
+ "use client";
+import { useState } from "react";
 
-export default function Home() {
+export default function HomePage() {
+  const [theme, setTheme] = useState<"red" | "green">("red");
+
+  const toggleTheme = () => {
+    setTheme(theme === "red" ? "green" : "red");
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main
+      className={`min-h-screen flex flex-col items-center transition-colors duration-500 ${
+        theme === "red" ? "bg-red-900 text-white" : "bg-green-900 text-white"
+      }`}
+    >
+      {/* Header */}
+      <header className="w-full py-6 text-center shadow-md animate-fade-in">
+        <h1 className="text-5xl font-bold mb-2">
+          Welcome to Shoaib Hassan’s Project
+        </h1>
+        <p className="text-lg opacity-90">
+          Specialist in Artificial Intelligence & Frontend Development
+        </p>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+      {/* Theme Switch */}
+      <div className="mt-8 animate-fade-in-up">
+        <button
+          onClick={toggleTheme}
+          className={`px-6 py-3 rounded-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-110 ${
+            theme === "red"
+              ? "bg-green-500 hover:bg-green-600 text-black"
+              : "bg-red-500 hover:bg-red-600 text-black"
+          }`}
+        >
+          Switch to {theme === "red" ? "Green" : "Red"} Theme
+        </button>
+      </div>
+
+      {/* Info Grid */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 w-10/12 max-w-5xl">
+        <Card theme={theme} title="About Project">
+          This homepage demonstrates two theme support with a clean professional
+          layout. It is responsive, lightweight and built without extra
+          packages.
+        </Card>
+
+        <Card theme={theme} title="Features">
+          <ul className="list-disc list-inside space-y-1">
+            <li>Next.js 15 with App Router</li>
+            <li>Red & Green themes</li>
+            <li>No external dependencies</li>
+            <li>Fully responsive design</li>
+          </ul>
+        </Card>
+
+        <Card theme={theme} title="Developer">
+          Developed by <strong>Shoaib Hassan</strong>, passionate about AI,
+          Next.js and modern frontend design.
+        </Card>
+
+        <Card theme={theme} title="Contact">
+          For collaborations, reach out at:
+          <br />
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:shoaib@example.com"
+            className="underline hover:opacity-80"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
+            shoaib@example.com
           </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        </Card>
+      </section>
+
+      {/* Services */}
+      <section className="mt-16 w-10/12 max-w-5xl animate-fade-in-up">
+        <h2 className="text-3xl font-semibold mb-6 text-center">Services</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {["Web Development", "AI Integration", "UI/UX Design"].map(
+            (service, i) => (
+              <Card key={i} theme={theme} title={service}>
+                High quality {service.toLowerCase()} services with modern tools
+                and techniques.
+              </Card>
+            )
+          )}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Skills */}
+      <section className="mt-16 w-10/12 max-w-5xl animate-fade-in-up">
+        <h2 className="text-3xl font-semibold mb-6 text-center">Skills</h2>
+        <div className="flex flex-wrap gap-4 justify-center">
+          {[
+            "Next.js",
+            "React",
+            "Tailwind",
+            "AI/ML",
+            "JavaScript",
+            "TypeScript",
+          ].map((skill, i) => (
+            <span
+              key={i}
+              className={`px-4 py-2 rounded-full shadow-md transition-transform duration-300 hover:scale-110 hover:animate-bounce ${
+                theme === "red" ? "bg-red-700" : "bg-green-700"
+              }`}
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="mt-16 w-10/12 max-w-5xl animate-fade-in-up">
+        <h2 className="text-3xl font-semibold mb-6 text-center">
+          Testimonials
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {[
+            {
+              name: "Ali Khan",
+              text: "Shoaib’s work is outstanding. Highly recommend for AI projects.",
+            },
+            {
+              name: "Sara Ahmed",
+              text: "Creative frontend solutions with professional quality.",
+            },
+          ].map((t, i) => (
+            <Card key={i} theme={theme} title={t.name}>
+              {t.text}
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="mt-16 w-10/12 max-w-5xl animate-fade-in-up">
+        <h2 className="text-3xl font-semibold mb-6 text-center">Gallery</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className={`h-32 rounded-lg shadow-lg flex items-center justify-center transform transition-transform duration-300 hover:scale-110 ${
+                theme === "red" ? "bg-red-700" : "bg-green-700"
+              }`}
+            >
+              <span className="opacity-80">Image {i + 1}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-16 py-6 text-sm opacity-80 animate-fade-in">
+        © {new Date().getFullYear()} Shoaib Hassan. All rights reserved.
       </footer>
+    </main>
+  );
+}
+
+/* Reusable Card Component with fade-in animation */
+function Card({
+  theme,
+  title,
+  children,
+}: {
+  theme: "red" | "green";
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`p-6 rounded-xl shadow-xl transition-transform duration-300 hover:scale-105 animate-fade-in-up ${
+        theme === "red" ? "bg-red-700" : "bg-green-700"
+      }`}
+    >
+      <h2 className="text-2xl font-semibold mb-2">{title}</h2>
+      <div>{children}</div>
     </div>
   );
 }
+
+/* Tailwind Custom Animations (add in globals.css if not available by default) */
+/* 
+@layer utilities {
+  .animate-fade-in {
+    @apply opacity-0 animate-[fadeIn_1s_ease-in-out_forwards];
+  }
+  .animate-fade-in-up {
+    @apply opacity-0 translate-y-6 animate-[fadeInUp_1s_ease-in-out_forwards];
+  }
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+*/
